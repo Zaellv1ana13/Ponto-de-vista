@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponto de Vista — Comunidade</title>
+<meta name="theme-color" content="#101525">
+<style>
+:root{color-scheme:dark;--bg:#0c1019;--panel:#151d2d;--panel2:#202a40;--line:#2b3850;--txt:#eef2fb;--muted:#a2aec2;--accent:#9b8cff;--mint:#62d6c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2543 0,#0c1019 55%);color:var(--txt);font:15px system-ui, sans-serif}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1060px)/2));border-bottom:1px solid var(--line);background:#0d1320ed;position:sticky;top:0;z-index:2}
+.brand{font-weight:850;letter-spacing:1.4px}.brand span{color:var(--accent)}.wrap{max-width:1060px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px}
+.panel{background:#151d2ddd;border:1px solid var(--line);border-radius:16px;padding:16px}.side{height:max-content;position:sticky;top:82px}
+.profile{display:flex;align-items:center;gap:10px;margin-bottom:15px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#303a55;border:2px solid #7669c8;object-fit:cover;font-size:22px}.avatar.big{width:76px;height:76px;font-size:34px}
+nav button{width:100%;text-align:left;padding:11px;border:0;border-radius:10px;background:none;color:var(--muted);font:inherit;cursor:pointer}nav button.active,nav button:hover{background:#292746;color:white}
+h1{font-size:24px;margin:0 0 5px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
+button{cursor:pointer}button.primary{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(120deg,#8c7cf4,#6b9cf5);color:white;font-weight:750}
+button.ghost{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:9px;padding:9px 12px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1522;color:var(--txt);font:inherit;outline:none}textarea{min-height:84px;resize:vertical}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.view{display:none}.view.active{display:block}
+.composer{margin:18px 0}.composer textarea{margin:12px 0}.post{margin-top:12px}.posthead{display:flex;gap:10px;align-items:center}.post p{white-space:pre-wrap;line-height:1.5}.actions{border-top:1px solid var(--line);padding-top:10px}.actions button{background:none;border:0;color:var(--muted);margin-right:12px}
+.chatbox{height:440px;display:flex;flex-direction:column;margin-top:17px}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:12px 0}.bubble{max-width:84%;background:#202b40;border-radius:13px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#393264}.send{display:flex;gap:8px}.send input{flex:1}
+.avatar-grid{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.pick{width:46px;height:46px;border-radius:50%;border:2px solid transparent;background:#27334b;font-size:24px}.pick.selected{border-color:var(--mint)}
+label{display:block;margin:15px 0 6px;color:var(--muted);font-size:12px}.status{margin-top:10px;color:var(--mint);font-size:13px}.hidden{display:none!important}.auth{max-width:440px;margin:45px auto}.auth h1{margin-bottom:15px}.auth input{margin:6px 0}.tag{font-size:11px;background:#292746;color:#d1caff;padding:4px 8px;border-radius:99px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}.side{position:static}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.side .intro{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">PONTO <span>DE VISTA</span></div><div class="row"><span class="tag">COMUNIDADE</span><button id="logout" class="ghost hidden">Sair</button></div></header>
+<section id="auth" class="auth panel">
+<h1>Entre na comunidade</h1><p class="muted small">Crie sua conta ou entre para conversar com outras pessoas.</p>
+<input id="email" type="email" placeholder="Seu e-mail" autocomplete="email">
+<input id="password" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
+<div class="row" style="margin-top:10px"><button id="signup" class="primary">Criar conta</button><button id="login" class="ghost">Entrar</button></div>
+<div id="authStatus" class="status"></div>
+<p class="small muted">Ao criar a conta, você poderá precisar confirmar seu e-mail.</p>
+</section>
+<div id="app" class="wrap hidden">
+<aside class="panel side">
+ <div class="profile"><div id="sideAvatar" class="avatar">🌌</div><div><strong id="sideName">Membro</strong><div class="small muted">Sua comunidade</div></div></div>
+ <nav><button class="active" data-view="feed">⌂ Comunidade</button><button data-view="chat">☏ Chat geral</button><button data-view="profile">◎ Meu perfil</button></nav>
+ <div class="intro small muted" style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">Um espaço para pensar, perguntar e conhecer pessoas — com respeito.</div>
+</aside>
+<main>
+<section id="feed" class="view active"><h1>Comunidade</h1><div class="muted">Ideias, conversas e descobertas.</div>
+ <div class="panel composer"><div class="row"><div id="composeAvatar" class="avatar">🌌</div><strong id="composeName">Membro</strong></div><textarea id="postText" maxlength="1500" placeholder="O que você está pensando?"></textarea><div class="row between"><span class="small muted">Converse com respeito.</span><button id="publish" class="primary">Publicar</button></div><div id="postStatus" class="small status"></div></div>
+ <div id="posts"></div></section>
+<section id="chat" class="view"><h1>Chat geral</h1><div class="muted">Converse em tempo real com quem estiver online.</div>
+ <div class="panel chatbox"><div class="row between"><strong>💬 Sala principal</strong><span class="tag">Público</span></div><div id="messages" class="messages"></div><div class="send"><input id="messageInput" maxlength="700" placeholder="Escreva uma mensagem..."><button id="sendMessage" class="primary">Enviar</button></div><div id="chatStatus" class="small muted" style="margin-top:7px"></div></div>
+</section>
+<section id="profile" class="view"><h1>Meu perfil</h1><div class="muted">Escolha como a comunidade vê você.</div>
+ <div class="panel" style="margin-top:17px"><div class="row"><div id="profileAvatar" class="avatar big">🌌</div><div><strong id="profilePreview">Membro</strong><div class="small muted">Seu avatar</div></div></div>
+ <label>Escolha um avatar</label><div id="avatarChoices" class="avatar-grid"></div>
+ <label>Ou envie uma foto (JPG, PNG ou WebP)</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+ <label>Nome ou apelido</label><input id="displayName" maxlength="30" placeholder="Como quer ser chamado?">
+ <label>Sobre mim</label><textarea id="bio" maxlength="180" placeholder="Fale um pouquinho sobre você..."></textarea>
+ <button id="saveProfile" class="primary" style="margin-top:14px">Salvar perfil</button><div id="profileStatus" class="status"></div></div>
+</section>
+</main></div>
+<footer>Projeto independente · Ponto de Vista</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// Configure estes dois valores conforme o guia README.
+const SUPABASE_URL = 'COLE_A_URL_DO_SEU_PROJETO';
+const SUPABASE_ANON_KEY = 'COLE_A_CHAVE_PUBLICA_ANON';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('COLE_') && !SUPABASE_ANON_KEY.includes('COLE_');
+const supabase = configured ? createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $=id=>document.getElementById(id), emojis=['🌌','🌙','🪐','⭐','🦊','🐈','🐺','🦉','🌿','🧠','☕','🎧','🦖','🐙','🌻','🔭'];
+let user=null, profile={display_name:'Membro',avatar:'🌌',bio:'',avatar_url:null}, channel=null, postsChannel=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(id,msg){$(id).textContent=msg}
+function setAvatar(el){el.innerHTML='';if(profile.avatar_url){const im=document.createElement('img');im.src=profile.avatar_url;im.alt='Foto de perfil';im.className='avatar';el.append(im)}else el.textContent=profile.avatar||'🌌'}
+function syncProfile(){['sideAvatar','composeAvatar','profileAvatar'].forEach(id=>setAvatar($(id)));$('sideName').textContent=profile.display_name;$('composeName').textContent=profile.display_name;$('profilePreview').textContent=profile.display_name;$('displayName').value=profile.display_name;$('bio').value=profile.bio||''}
+function showApp(on){$('auth').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on);$('logout').classList.toggle('hidden',!on)}
+async function loadProfile(){const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;if(data)profile=data;else{const {data:d,error:e}=await supabase.from('profiles').insert({id:user.id,display_name:user.email.split('@')[0],avatar:'🌌'}).select().single();if(e)throw e;profile=d}syncProfile()}
+async function loadPosts(){const {data,error}=await supabase.from('posts').select('id,content,created_at,profiles(display_name,avatar,avatar_url)').order('created_at',{ascending:false}).limit(60);if(error){say('postStatus',error.message);return}renderPosts(data||[])}
+function renderPosts(rows){$('posts').innerHTML=rows.map(p=>`<article class="panel post"><div class="posthead"><div class="avatar">${p.profiles?.avatar_url?`<img src="${esc(p.profiles.avatar_url)}" class="avatar">`:esc(p.profiles?.avatar||'🌌')}</div><div><strong>${esc(p.profiles?.display_name||'Membro')}</strong><div class="small muted">${new Date(p.created_at).toLocaleString('pt-BR')}</div></div></div><p>${esc(p.content)}</p></article>`).join('')||'<div class="panel muted">Ainda não há publicações. Comece a conversa! 🙂</div>'}
+async function loadMessages(){const {data,error}=await supabase.from('messages').select('id,content,created_at,user_id,profiles(display_name)').order('created_at',{ascending:true}).limit(100);if(error){say('chatStatus',error.message);return}renderMessages(data||[])}
+function renderMessages(rows){$('messages').innerHTML=rows.map(m=>`<div class="bubble ${m.user_id===user.id?'mine':''}"><span class="small muted">${esc(m.profiles?.display_name||'Membro')} · ${new Date(m.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>${esc(m.content)}</div>`).join('');$('messages').scrollTop=$('messages').scrollHeight}
+async function enter(u){user=u;try{await loadProfile();showApp(true);await loadPosts();await loadMessages();if(channel)supabase.removeChannel(channel);channel=supabase.channel('public-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},()=>loadMessages()).subscribe();if(postsChannel)supabase.removeChannel(postsChannel);postsChannel=supabase.channel('public-posts').on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},()=>loadPosts()).subscribe()}catch(e){say('authStatus','Erro ao carregar conta: '+e.message)}}
+$('signup').onclick=async()=>{if(!supabase){say('authStatus','Falta configurar o Supabase. Siga o README incluído no projeto.');return}say('authStatus','Criando conta...');const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value});if(error)say('authStatus',error.message);else if(data.session)enter(data.user);else say('authStatus','Conta criada! Confira seu e-mail para confirmar e depois entre.')}
+$('login').onclick=async()=>{if(!supabase){say('authStatus','Falta configurar o Supabase. Siga o README incluído no projeto.');return}say('authStatus','Entrando...');const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)say('authStatus',error.message);else enter(data.user)}
+$('logout').onclick=async()=>{await supabase.auth.signOut();user=null;showApp(false)}
+$('publish').onclick=async()=>{const content=$('postText').value.trim();if(!content)return;say('postStatus','Publicando...');const {error}=await supabase.from('posts').insert({user_id:user.id,content});if(error)say('postStatus',error.message);else{$('postText').value='';say('postStatus','Publicado!');loadPosts()}}
+async function send(){const content=$('messageInput').value.trim();if(!content)return;const {error}=await supabase.from('messages').insert({user_id:user.id,content});if(error)say('chatStatus',error.message);else{$('messageInput').value='';say('chatStatus','')}}
+$('sendMessage').onclick=send;$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('avatarChoices').innerHTML=emojis.map(e=>`<button class="pick ${profile.avatar===e?'selected':''}" type="button">${e}</button>`).join('');
+$('avatarChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{profile.avatar=b.textContent;profile.avatar_url=null;$('photo').value='';$('avatarChoices').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));syncProfile()});
+$('photo').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){say('profileStatus','A imagem precisa ter até 2 MB.');return}const ext=file.name.split('.').pop().toLowerCase();const path=`${user.id}/avatar-${Date.now()}.${ext}`;say('profileStatus','Enviando imagem...');const {error}=await supabase.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(error){say('profileStatus',error.message);return}const {data}=supabase.storage.from('avatars').getPublicUrl(path);profile.avatar_url=data.publicUrl;syncProfile();say('profileStatus','Imagem carregada. Salve o perfil.')}
+$('saveProfile').onclick=async()=>{const display_name=$('displayName').value.trim()||'Membro',bio=$('bio').value.trim();const {error}=await supabase.from('profiles').update({display_name,bio,avatar:profile.avatar,avatar_url:profile.avatar_url}).eq('id',user.id);if(error)say('profileStatus',error.message);else{profile={...profile,display_name,bio};syncProfile();say('profileStatus','Perfil salvo!')}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view))});
+if(configured){const {data:{session}}=await supabase.auth.getSession();if(session)await enter(session.user);supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!user)enter(session.user)})}
+</script>
+</body></html>
